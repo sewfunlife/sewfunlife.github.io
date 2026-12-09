@@ -4,9 +4,12 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import RevealScript from "@/components/RevealScript";
 import ThemeScript from "@/components/ThemeScript";
-import { site } from "@/lib/content";
+import { heroAsset, site } from "@/lib/content";
 import { archivo, syne } from "@/lib/fonts";
 import "./globals.css";
+
+// Reuse an already published course cover; do not expose draft media.
+const shareCover = heroAsset("paracord-drink-carrier");
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.seo.url || "https://example.com"),
@@ -24,11 +27,15 @@ export const metadata: Metadata = {
     title: site.seo.siteName,
     description: site.seo.description,
     url: site.seo.url || undefined,
+    images: shareCover
+      ? [{ url: shareCover.src, alt: "編織飲料提帶" }]
+      : undefined,
   },
   twitter: {
     card: "summary_large_image",
     title: site.seo.siteName,
     description: site.seo.description,
+    images: shareCover ? [{ url: shareCover.src, alt: "編織飲料提帶" }] : undefined,
   },
   robots: { index: true, follow: true },
 };

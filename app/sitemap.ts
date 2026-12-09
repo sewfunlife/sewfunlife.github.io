@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${base}/`, priority: 1, changeFrequency: "monthly" },
     ...projects.map((project) => ({
-      url: `${base}/work/${project.slug}/`,
+      url: `${base}/work/${project.slug}`,
       priority: 0.8,
       changeFrequency: "yearly" as const,
     })),
