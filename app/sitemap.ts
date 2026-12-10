@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects, site } from "@/lib/content";
+import { isPrivatePreview, projects, site } from "@/lib/content";
 
 /** Required by `output: "export"` — the file is written once, at build time. */
 export const dynamic = "force-static";
@@ -9,6 +9,7 @@ export const dynamic = "force-static";
  * Set `seo.url` in content/site.json for the URLs to be absolute and correct.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (isPrivatePreview) return [];
   const base = (site.seo.url || "https://example.com").replace(/\/$/, "");
 
   return [

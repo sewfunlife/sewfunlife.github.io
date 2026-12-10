@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import RevealScript from "@/components/RevealScript";
 import ThemeScript from "@/components/ThemeScript";
-import { heroAsset, site } from "@/lib/content";
+import { heroAsset, isPrivatePreview, site } from "@/lib/content";
 import { archivo, syne } from "@/lib/fonts";
 import "./globals.css";
 
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     description: site.seo.description,
     images: shareCover ? [{ url: shareCover.src, alt: "編織飲料提帶" }] : undefined,
   },
-  robots: { index: true, follow: true },
+  robots: { index: !isPrivatePreview, follow: !isPrivatePreview },
 };
 
 export const viewport: Viewport = {
@@ -66,6 +66,11 @@ export default function RootLayout({
         >
           跳至主要內容
         </a>
+        {isPrivatePreview && (
+          <aside className="border-b border-line bg-bone px-4 py-2 text-center text-sm font-semibold text-ink">
+            私人課程預覽｜未上架，課程資訊僅供審閱
+          </aside>
+        )}
         <Header />
         <main id="main">{children}</main>
         <Footer />

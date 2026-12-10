@@ -41,8 +41,35 @@ export const site = read<Site>("site.json", {
   seo: { siteName: "Portfolio", description: "", url: "https://example.com" },
 });
 
-export const projects = read<Project[]>("projects.json", []);
-export const images = read<ImageManifest>("images.json", {});
+export const isPrivatePreview = process.env.SEWFUN_PRIVATE_PREVIEW === "1";
+const liveProjects = read<Project[]>("projects.json", []);
+const liveImages = read<ImageManifest>("images.json", {});
+
+function loadPreview(): { projects: Project[]; images: ImageManifest } {
+  if (!isPrivatePreview) return { projects: [], images: {} };
+  const filename = path.join(CONTENT_DIR, "private-preview.json");
+  const preview = JSON.parse(fs.readFileSync(filename, "utf8")) as {
+    projects: Project[]; images: ImageManifest;
+  };
+  if (!Array.isArray(preview.projects) || !preview.projects.length || !preview.images) {
+    throw new Error("Private course preview requires draft projects and images.");
+  }
+  const used = new Set(liveProjects.map((project) => project.slug));
+  for (const project of preview.projects) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) || used.has(project.slug)) {
+      throw new Error("Invalid or duplicate private course slug.");
+    }
+    used.add(project.slug);
+  }
+  if (Object.keys(preview.images).some((slug) => !preview.projects.some((p) => p.slug === slug))) {
+    throw new Error("Private preview cannot override live course images.");
+  }
+  return preview;
+}
+
+const preview = loadPreview();
+export const projects = [...liveProjects, ...preview.projects];
+export const images = { ...liveImages, ...preview.images };
 
 /* ------------------------------------------------------------------ */
 

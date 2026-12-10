@@ -54,3 +54,6 @@ yarn-error.log*
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Private course preview inputs are never committed to GitHub.
+/private-media/
